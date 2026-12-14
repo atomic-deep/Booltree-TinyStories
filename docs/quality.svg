@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 314"
+     role="img" style="filter:grayscale(1)" aria-labelledby="title description" font-family="Geist, Inter, Arial, Helvetica, sans-serif"
+     fill="#111" font-size="23">
+  <title id="title">Next-token prediction on 1,000 held-out TinyStories</title>
+  <desc id="description">Lower is better. TinyStories-33M scored 0.524 bits per byte. Booltree 30M scored 0.722.</desc>
+  <rect x="1" y="1" width="1198" height="312" rx="18" fill="#fff" stroke="#d5d5d5" stroke-width="2"/>
+  <text x="44" y="63" font-size="34" font-weight="700" letter-spacing="-1.2">Next-token prediction</text>
+  <text x="44" y="103" fill="#515151">Bits per UTF-8 byte across 1,000 held-out stories</text>
+  <g fill="#444">
+    <path d="M989 94h-34m9-9-9 9 9 9" stroke="#444" stroke-width="2.5" fill="none"/>
+    <text x="1156" y="102" text-anchor="end">Lower is better</text>
+  </g>
+
+  <!-- Bar widths use the unrounded scores. -->
+  <path d="M358 134V253" stroke="#888" stroke-width="1.5"/>
+  <path d="M492 134V253M626 134V253M760 134V253M894 134V253M1028 134V253"
+        stroke="#ddd" stroke-width="1.5"/>
+  <g>
+    <text x="44" y="169">TinyStories-33M</text>
+    <rect x="358" y="146" width="351.33" height="30" fill="#696969"/>
+    <text x="1156" y="169" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="25" text-anchor="end">0.524</text>
+  </g>
+  <g font-weight="700">
+    <text x="44" y="233">Booltree 30M</text>
+    <rect x="358" y="210" width="484.00" height="30" fill="#111"/>
+    <text x="1156" y="233" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="25" text-anchor="end">0.722</text>
+  </g>
+  <g font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" text-anchor="middle" font-size="20" fill="#525252">
+    <text x="358" y="282">0</text>
+    <text x="492" y="282">0.20</text>
+    <text x="626" y="282">0.40</text>
+    <text x="760" y="282">0.60</text>
+    <text x="894" y="282">0.80</text>
+    <text x="1028" y="282">1.00</text>
+  </g>
+</svg>

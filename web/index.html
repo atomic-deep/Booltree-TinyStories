@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f5f5">
+<title>Booltree TinyStories 30M · Atomic Deep</title>
+<link rel="icon" href="/atomic-deep.svg" type="image/svg+xml">
+<link rel="preload" href="/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="i-next" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+ <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1.2 7M20 4v6h-6"/></symbol>
+ <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+ <symbol id="i-chip" viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="2"/><rect x="9" y="9" width="6" height="6" rx=".6"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></symbol>
+ <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+ <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h3c4 0 8 12 12 12h3m-3-3 3 3-3 3M3 18h3c4 0 8-12 12-12h3m-3-3 3 3-3 3"/></symbol>
+ <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.25M12 12h.25M16 16h.25" stroke-width="2.7"/></symbol>
+</svg>
+<header class="site-header">
+ <div class="wrap header-inner">
+  <span class="brand"><img src="/atomic-deep.svg" width="42" height="28" alt="">Atomic Deep</span>
+  <span class="status" id="state" data-mode="checking" role="status">Loading</span>
+ </div>
+</header>
+<main class="wrap">
+ <div class="section-head">
+  <h1>Booltree TinyStories 30M</h1>
+  <div class="device">
+   <details id="deviceDetails">
+    <summary title="Device details" aria-label="Device details"><svg class="icon" aria-hidden="true"><use href="#i-chip"/></svg><span>ESP32-S3</span><span id="specs"></span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+    <div id="facts"></div>
+   </details>
+   <button type="button" class="icon-button" id="check" aria-label="Reconnect" title="Reconnect"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+  </div>
+ </div>
+ <div id="error" role="alert" hidden></div>
+ <div class="bench">
+  <form id="form" autocomplete="off">
+   <div class="editor">
+    <div class="row">
+     <h2><label for="prompt">Story opening</label></h2>
+     <button type="button" id="example" class="subtle" title="Try another opening"><svg class="icon" aria-hidden="true"><use href="#i-dice"/></svg>Example</button>
+    </div>
+    <div class="prompt-box">
+     <textarea id="prompt" spellcheck="false" maxlength="1023" rows="3" placeholder="Once upon a time…" required>At the pond, Lily saw a paper boat with her name on it.</textarea>
+     <small id="length"></small>
+    </div>
+   </div>
+   <div id="tune">
+    <h2>Sampling</h2>
+    <div class="presets" role="group" aria-label="Sampling presets">
+     <button type="button" data-preset="0">Focused</button>
+     <button type="button" data-preset="1">Recommended</button>
+     <button type="button" data-preset="2">Creative</button>
+    </div>
+    <div class="sliders">
+     <div class="slider"><label for="temperature">Temperature</label><input id="temperature" type="range" min="20" max="150" value="62"><output for="temperature" id="temperatureOut"></output></div>
+     <div class="slider"><label for="top_p">Top P</label><input id="top_p" type="range" min="10" max="100" value="100"><output for="top_p" id="top_pOut"></output></div>
+     <div class="slider"><label for="min_p">Min P</label><input id="min_p" type="range" min="0" max="50" value="0"><output for="min_p" id="min_pOut"></output></div>
+    </div>
+   </div>
+   <div class="settings">
+    <label class="control" for="tokens">Token limit<input id="tokens" type="number" min="1" max="256" value="128" required></label>
+    <div class="control">
+     <label for="seed">Seed</label>
+     <div class="field">
+      <input id="seed" type="number" min="0" max="4294967295" placeholder="Random" autocomplete="off">
+      <button type="button" id="shuffle" aria-label="Randomize seed" title="Randomize seed"><svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg></button>
+     </div>
+    </div>
+    <label class="toggle" title="Favor the opening’s topic and constrain word spelling"><input type="checkbox" id="guard" checked autocomplete="off">Word guard</label>
+    <label class="toggle" title="Reuse the same seed"><input type="checkbox" id="lock" autocomplete="off">Lock seed</label>
+   </div>
+   <button class="primary" id="send" disabled><span id="action">Generate on ESP32</span><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+   <p id="hint" hidden>To generate on your board, restart with <code>--port</code> and its serial port.</p>
+  </form>
+  <section id="monitor" class="monitor" aria-labelledby="outputTitle">
+   <div class="row">
+    <h2 id="outputTitle">Board output</h2>
+    <button type="button" class="subtle" id="copy" disabled><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span id="copyLabel">Copy story</span></button>
+   </div>
+   <div class="reading">
+    <div id="blank">
+     <svg id="guide" viewBox="0 0 174 94" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6">
+       <path d="M87 10v18H47q-4 0-4 4v15m44-19h40q4 0 4 4v15M43 47v18H25q-4 0-4 4v15m22-19h18q4 0 4 4v15M131 47v18h-18q-4 0-4 4v15m22-19h18q4 0 4 4v15"/>
+       <path d="M87 10v18h40q4 0 4 4v33h-18q-4 0-4 4v15" stroke="var(--signal)"/>
+      </g>
+      <g fill="currentColor"><circle cx="43" cy="47" r="5"/><circle cx="21" cy="84" r="5"/><circle cx="65" cy="84" r="5"/><circle cx="153" cy="84" r="5"/></g>
+      <g fill="var(--signal)"><circle cx="87" cy="10" r="5"/><circle cx="131" cy="47" r="5"/><circle cx="109" cy="84" r="5"/></g>
+     </svg>
+    </div>
+    <div id="story" hidden aria-live="polite" tabindex="0"><b id="opening"></b><span id="text"></span></div>
+   </div>
+   <div id="finish" class="row" hidden><span id="ending"></span><button type="button" id="reuse" title="Lock this seed for the next run"></button></div>
+   <div id="latency" hidden>
+    <div class="row"><span>Token latency</span><span id="percentiles"></span></div>
+    <svg id="plot" role="img" preserveAspectRatio="none" viewBox="0 0 600 42">
+     <polygon id="area" fill="currentColor" opacity=".14"/>
+     <polyline id="trace" fill="none" stroke-linejoin="round" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+    </svg>
+   </div>
+   <div class="measure">
+    <div title="Selected tokens per second of on-board decode"><span>Tokens/s</span><strong id="speed">—</strong></div>
+    <div><span>New tokens</span><strong id="count">—</strong></div>
+    <div title="Time to first token on the ESP32-S3"><span>First token</span><strong id="first">—</strong> <small>ms</small></div>
+    <div title="Host time from command to receiving the complete text over USB"><span>Text received</span><strong id="total">—</strong> <small>ms</small></div>
+   </div>
+  </section>
+ </div>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

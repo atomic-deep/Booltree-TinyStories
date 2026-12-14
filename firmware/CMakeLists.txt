@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.19)
+set(IDF_TARGET esp32s3)
+set(SDKCONFIG "${CMAKE_BINARY_DIR}/sdkconfig")
+option(BT_EXTRA_CACHE "Stage more projections and KV heads in spare internal SRAM" ON)
+include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+idf_build_set_property(MINIMAL_BUILD ON)
+project(booltree_s3 VERSION 0.1.0)

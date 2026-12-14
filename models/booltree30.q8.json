@@ -1,0 +1,23 @@
+{
+  "variant": 8,
+  "file_bytes": 7273448,
+  "sha256": "f77127ce6e459b1e412ef73be530d30c693e3287666870dd0765f545e56d1974",
+  "models": [
+    {
+      "name": "booltree30",
+      "d": 64,
+      "ff": 128,
+      "layers": 5,
+      "routes_sha256": "11778fc516fba7cfa63b29fadf075a8ea321a954f6def7245a7095e6d608b908",
+      "weight_bytes": 6985152,
+      "weight_sha256": "950812c03903ed56e8e76e9d72d3bb871b2862b1dfc8efb4d1f720b6a18371f4",
+      "dense_sha256": "1dc63527ac31082b3b2a26962ea8823de5e2abd13e50f8cd1a6e61db8a25430f",
+      "table_sha256": "262f0d3932f32286b46cb685aedb23244178091fba46636d0190dc4c69434be4",
+      "parameters": 30304960,
+      "rows": 466944,
+      "nonzero_scales": 466944,
+      "calibration_slots": 480,
+      "calibration_sha256": "f91d729d5f4eeabf179f96a9be43e91ee50d69761af16bbe0d8573940d36dad8"
+    }
+  ]
+}

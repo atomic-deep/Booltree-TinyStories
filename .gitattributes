@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.q8 binary
+*.weights binary
+*.woff2 binary
+*.gif binary
+*.png binary

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 380"
+     role="img" style="filter:grayscale(1)" aria-labelledby="title description" font-family="Geist, Inter, Arial, Helvetica, sans-serif"
+     fill="#fff" font-size="23">
+  <title id="title">One Booltree decode step with Word guard off</title>
+  <desc id="description">Hash the last 2 and 3 token IDs to select two 14-byte vectors and add them to the embedding. The transformer has 5 layers. Each of the first two layers applies one token-conditioned expert. Context calibrates both levels of the output tree. Sample one of 64 groups, then one of its 32 leaves.</desc>
+  <rect x="1" y="1" width="1198" height="378" rx="18" fill="#111" stroke="#333" stroke-width="2"/>
+  <defs>
+    <!-- Each bank is shown at the same scale. The first bank has 9/16 as many rows. -->
+    <path id="bank9" d="M0 0h114" stroke="#6b6b6b" stroke-width="22" stroke-dasharray="10 3"/>
+    <path id="bank16" d="M0 0h205" stroke="#6b6b6b" stroke-width="22" stroke-dasharray="10 3"/>
+    <path id="selected" d="M0 0h10" stroke="#fff" stroke-width="30"/>
+    <g id="expert">
+      <rect width="256" height="42" rx="7" fill="#212121" stroke="#999" stroke-width="1.6"/>
+      <rect x="134" width="122" height="42" rx="7" fill="#f6f6f6"/>
+      <text x="195" y="29" text-anchor="middle" fill="#111" font-size="22" font-weight="700">Expert</text>
+      <path d="M102 21h16m-8-8v16" fill="none" stroke="#ddd" stroke-width="2"/>
+    </g>
+    <path id="row" d="M0 0h140" stroke="#717171" stroke-width="14" stroke-dasharray="14 4"/>
+    <g id="leaves">
+      <use xlink:href="#row"/>
+      <use xlink:href="#row" y="18"/>
+      <use xlink:href="#row" y="36"/>
+      <use xlink:href="#row" y="54"/>
+    </g>
+    <g id="choice">
+      <rect x="-9" y="-9" width="18" height="18" fill="#111"/>
+      <circle r="8" fill="#fff"/>
+    </g>
+    <path id="arrow" d="M0 0h42m-10-10 10 10-10 10" fill="none" stroke="#eee"
+          stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  </defs>
+
+  <text x="44" y="63" font-size="34" font-weight="700" letter-spacing="-1.2">One Booltree decode step</text>
+  <text x="1156" y="61" fill="#ddd" text-anchor="end">Word guard off</text>
+  <path d="M44 90H1156" stroke="#444" stroke-width="2"/>
+
+  <g font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="20" fill="#ddd">
+    <text x="44" y="173">2 IDs</text>
+    <text x="44" y="228">3 IDs</text>
+  </g>
+  <g transform="translate(116 166)">
+    <use xlink:href="#bank9"/>
+    <use xlink:href="#bank16" y="55"/>
+    <use xlink:href="#selected" x="65"/>
+    <use xlink:href="#selected" x="26" y="55"/>
+  </g>
+  <use xlink:href="#arrow" x="345" y="193"/>
+
+  <g transform="translate(415 117)">
+    <use xlink:href="#expert"/>
+    <use xlink:href="#expert" y="55"/>
+    <rect y="110" width="256" height="42" rx="7" fill="#212121" stroke="#999" stroke-width="1.6"/>
+    <g font-size="22" font-weight="600" text-anchor="middle">
+      <text x="52" y="29">Layer 1</text>
+      <text x="52" y="84">Layer 2</text>
+      <text x="128" y="139">Layers 3–5</text>
+    </g>
+  </g>
+  <use xlink:href="#arrow" x="699" y="193"/>
+
+  <text x="961" y="129" text-anchor="middle" fill="#ddd" font-size="22">Context calibration</text>
+  <path d="M773 132v-11h65M1084 121h66v11" stroke="#777" stroke-width="2" fill="none"/>
+  <g transform="translate(773 151) scale(1 .86)">
+    <use xlink:href="#leaves"/>
+    <use xlink:href="#leaves" y="72"/>
+  </g>
+  <use xlink:href="#choice" x="906" y="212.92"/>
+  <use xlink:href="#arrow" x="940" y="205"/>
+  <g transform="translate(1010 178)">
+    <use xlink:href="#leaves"/>
+    <use xlink:href="#choice" x="25" y="36"/>
+  </g>
+
+  <g text-anchor="middle">
+    <g font-size="25" font-weight="700" letter-spacing="-0.55">
+      <text x="182" y="311">Hashed context</text>
+      <text x="543" y="311">5-layer transformer</text>
+      <text x="843" y="311">64 groups</text>
+      <text x="1080" y="311">32 leaves</text>
+    </g>
+    <g font-size="22" fill="#cfcfcf">
+      <text x="182" y="345">2 rows · 28 bytes</text>
+      <text x="543" y="345">2 token-routed experts</text>
+      <text x="843" y="345">Pick one group</text>
+      <text x="1080" y="345">Pick one token</text>
+    </g>
+  </g>
+</svg>
